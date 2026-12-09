@@ -1,19 +1,16 @@
-#include "sosmed.h"
+#include "sosmed.h" // Mengimpor definisi struct (elmParent, elmChild, ListChild) dan prototipe fungsi
 
-// K06 - Child List (SLL per parent)
-// createListChild: inisialisasi list child milik suatu parent (first & last -> nullptr)
-void createListChild(ListChild &L) {
-    L.first = L.last = nullptr;
-}
-
-// insertChild: insert last ke SLL milik parent P saja (O(1)), parent lain tidak disentuh
-void insertChild(elmParent *P, elChild *C) {
-    if (P == nullptr || C == nullptr) return;
-    C->next = nullptr;
-    if (P->child.first == nullptr) {
-        P->child.first = C;
-    } else {
-        P->child.last->next = C;
+// insertChild: menambahkan node komentar C di akhir SLL komentar milik parent P (insert last)
+void insertChild(adrParent P, adrChild C) {
+    if (P == nullptr || C == nullptr) return; // Pengaman: hentikan jika post P atau komentar C null
+    C->next = nullptr;                        // Pastikan C menjadi node terakhir (next = nullptr)
+    if (P->comments.first == nullptr) {       // Jika list komentar pada post P masih kosong
+        P->comments.first = C;                // Jadikan C sebagai komentar pertama (first)
+    } else {                                  // Jika list komentar pada post P sudah terisi
+        adrChild Q = P->comments.first;       // Mulai penelusuran dari komentar pertama
+        while (Q->next != nullptr) {          // Maju terus sampai menemukan node paling akhir
+            Q = Q->next;                      // Geser pointer bantu Q ke node berikutnya
+        }
+        Q->next = C;                          // Sambungkan node terakhir ke komentar baru C
     }
-    P->child.last = C;
 }
