@@ -23,24 +23,6 @@ adrChild createChild(string idComment, string username, string isiKomentar, int 
     return C;
 }
 
-// Menambahkan komentar ke akhir list komentar sebuah postingan
-void insertChild(adrParent P, adrChild C) {
-    if (P == nullptr || C == nullptr) {
-        return;
-    }
-
-    C->next = nullptr;
-    if (P->comments.first == nullptr) {
-        P->comments.first = C;
-    } else {
-        adrChild Q = P->comments.first;
-        while (Q->next != nullptr) {
-            Q = Q->next;
-        }
-        Q->next = C;
-    }
-}
-
 // Mencari komentar berdasarkan ID
 adrChild findChild(adrParent P, string idComment) {
     if (P == nullptr) {
