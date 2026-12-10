@@ -1,5 +1,6 @@
 #include "sosmed.h"
 
+// Mencari postingan berdasarkan ID
 adrParent findParent(ListParent L, string idPost) {
     adrParent P = L.first;
     while (P != nullptr) {
@@ -11,6 +12,7 @@ adrParent findParent(ListParent L, string idPost) {
     return nullptr;
 }
 
+// Membuat elemen komentar baru
 adrChild createChild(string idComment, string username, string isiKomentar, int likes) {
     adrChild C = new elmChild;
     C->info.idComment = idComment;
@@ -21,6 +23,7 @@ adrChild createChild(string idComment, string username, string isiKomentar, int 
     return C;
 }
 
+// Menambahkan komentar ke akhir list komentar sebuah postingan
 void insertChild(adrParent P, adrChild C) {
     if (P == nullptr || C == nullptr) {
         return;
@@ -38,6 +41,7 @@ void insertChild(adrParent P, adrChild C) {
     }
 }
 
+// Mencari komentar berdasarkan ID
 adrChild findChild(adrParent P, string idComment) {
     if (P == nullptr) {
         return nullptr;
@@ -53,6 +57,7 @@ adrChild findChild(adrParent P, string idComment) {
     return nullptr;
 }
 
+// Menghapus komentar berdasarkan ID
 bool deleteChild(adrParent P, string idComment) {
     if (P == nullptr || P->comments.first == nullptr) {
         return false;
@@ -80,6 +85,7 @@ bool deleteChild(adrParent P, string idComment) {
     return true;
 }
 
+// Menghitung jumlah komentar pada sebuah postingan
 int countComments(adrParent P) {
     if (P == nullptr) {
         return 0;
@@ -94,6 +100,7 @@ int countComments(adrParent P) {
     return jumlah;
 }
 
+// Menampilkan seluruh postingan
 void printParent(ListParent L) {
     if (L.first == nullptr) {
         cout << "Belum ada postingan.\n";
@@ -111,6 +118,7 @@ void printParent(ListParent L) {
     }
 }
 
+// Menampilkan postingan dari urutan terakhir
 void printParentReverse(ListParent L) {
     if (L.last == nullptr) {
         cout << "Belum ada postingan.\n";
@@ -128,6 +136,7 @@ void printParentReverse(ListParent L) {
     }
 }
 
+// Menampilkan komentar dari sebuah postingan
 void printChild(adrParent P) {
     if (P == nullptr) {
         cout << "Postingan tidak ditemukan.\n";
@@ -150,6 +159,7 @@ void printChild(adrParent P) {
     }
 }
 
+// Menampilkan semua postingan beserta komentarnya
 void printAll(ListParent L) {
     if (L.first == nullptr) {
         cout << "Belum ada postingan.\n";
@@ -168,6 +178,7 @@ void printAll(ListParent L) {
     }
 }
 
+// Menghapus postingan beserta seluruh komentarnya
 bool deleteParent(ListParent &L, string idPost) {
     adrParent P = findParent(L, idPost);
     if (P == nullptr) {
@@ -198,18 +209,21 @@ bool deleteParent(ListParent &L, string idPost) {
     return true;
 }
 
+// Menambahkan like pada postingan
 void likePost(adrParent P) {
     if (P != nullptr) {
         P->info.likes++;
     }
 }
 
+// Menambahkan like pada komentar
 void likeComment(adrChild C) {
     if (C != nullptr) {
         C->info.likes++;
     }
 }
 
+// Mencari postingan dengan jumlah like terbanyak
 adrParent findMostLikedPost(ListParent L) {
     if (L.first == nullptr) {
         return nullptr;
@@ -227,6 +241,7 @@ adrParent findMostLikedPost(ListParent L) {
     return palingBanyak;
 }
 
+// Mencari komentar berdasarkan username
 void searchCommentsByUsername(ListParent L, string username) {
     bool ditemukan = false;
     adrParent P = L.first;
@@ -253,6 +268,7 @@ void searchCommentsByUsername(ListParent L, string username) {
     }
 }
 
+// Menampilkan statistik sederhana
 void showStatistics(ListParent L) {
     int jumlahPost = 0;
     int jumlahKomentar = 0;
