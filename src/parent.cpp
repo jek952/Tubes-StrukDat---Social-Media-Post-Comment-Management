@@ -51,3 +51,41 @@ void insertParent(ListParent &L, adrParent P){
     }
 };
 
+
+void printParent(ListParent L){
+    if (L.first == nullptr) {
+        cout << "Belum ada postingan.\n";
+        return;
+    }
+
+    cout << "===== DAFTAR POSTINGAN (TERLAMA -> TERBARU) =====\n";
+    adrParent P = L.first;
+    while (P != nullptr) {
+        cout << "ID Post         : " << P->info.idPost << endl;
+        cout << "Caption         : " << P->info.caption << endl;
+        cout << "Likes           : " << P->info.likes << endl;
+        cout << "Jumlah Komentar : " << countComments(P) << endl;
+        cout << "-------------------------------------------------\n";
+        P = P->next;
+    }
+}
+
+
+void printParentReverse(ListParent L) {
+    if (L.last == nullptr) {
+        cout << "Belum ada postingan.\n";
+        return;
+    }
+
+    cout << "===== DAFTAR POSTINGAN (TERBARU -> TERLAMA) =====\n";
+    adrParent P = L.last;
+    while (P != nullptr) {
+        cout << "ID Post         : " << P->info.idPost << endl;
+        cout << "Caption         : " << P->info.caption << endl;
+        cout << "Likes           : " << P->info.likes << endl;
+        cout << "Jumlah Komentar : " << countComments(P) << endl;
+        cout << "-------------------------------------------------\n";
+        P = P->prev;
+    }
+}
+
