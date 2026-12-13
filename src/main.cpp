@@ -25,26 +25,21 @@ void jedaLayar() {
 }
 
 void tampilkanMenu() {
-    cout << "\n=================================================\n";
-    cout << "      SOCIAL MEDIA POST & COMMENT MANAGEMENT     \n";
-    cout << "=================================================\n";
-    cout << "  1. Tambah Postingan\n";
-    cout << "  2. Tampilkan Postingan (Terlama -> Terbaru)\n";
-    cout << "  3. Tampilkan Postingan (Terbaru -> Terlama)\n";
-    cout << "  4. Cari Postingan (berdasarkan ID)\n";
-    cout << "  5. Hapus Postingan\n";
-    cout << "  6. Tambah Komentar pada Postingan\n";
-    cout << "  7. Tampilkan Komentar pada Postingan\n";
-    cout << "  8. Cari Komentar (berdasarkan ID)\n";
-    cout << "  9. Hapus Komentar dari Postingan\n";
-    cout << " 10. Tampilkan Seluruh Struktur (printAll)\n";
-    cout << " 11. Like Postingan / Komentar\n";
-    cout << " 12. Cari Komentar berdasarkan Username\n";
-    cout << " 13. Statistik & Postingan Terpopuler\n";
-    cout << " 14. Muat Data Contoh (4 Post, 6 Komentar)\n";
-    cout << "  0. Keluar\n";
-    cout << "=================================================\n";
-    cout << "Pilih menu [0-14]: ";
+    cout << "\n=========================================\n";
+    cout << "      SOCIAL MEDIA MANAGEMENT (MLL)      \n";
+    cout << "=========================================\n";
+    cout << " 1. Tambah Postingan\n";
+    cout << " 2. Lihat Postingan (Maju / Mundur)\n";
+    cout << " 3. Hapus Postingan\n";
+    cout << " 4. Tambah Komentar\n";
+    cout << " 5. Lihat / Hapus Komentar\n";
+    cout << " 6. Pencarian (Post / Komen / User)\n";
+    cout << " 7. Tampilkan Semua Data (MLL)\n";
+    cout << " 8. Like & Statistik\n";
+    cout << " 9. Muat Data Contoh\n";
+    cout << " 0. Keluar\n";
+    cout << "=========================================\n";
+    cout << "Pilih [0-9]: ";
 }
 
 void muatDataContoh(ListParent &L) {
@@ -78,12 +73,17 @@ int main() {
     do {
         tampilkanMenu();
         pilih = bacaAngka();
+        bool butuhJeda = true;
 
         switch (pilih) {
             case 1: {
-                cout << "\n--- Tambah Postingan ---\n";
+                cout << "\n--- Tambah Postingan (ketik 0 untuk kembali) ---\n";
                 cout << "ID Post : ";
                 string id = bacaTeks();
+                if (id == "0") {
+                    butuhJeda = false;
+                    break;
+                }
                 if (id == "") {
                     cout << "ID Post tidak boleh kosong.\n";
                     break;
@@ -104,33 +104,32 @@ int main() {
                 cout << "Postingan berhasil ditambahkan.\n";
                 break;
             }
-            case 2:
-                printParent(L);
-                break;
-            case 3:
-                printParentReverse(L);
-                break;
-            case 4: {
-                cout << "\n--- Cari Postingan ---\n";
-                cout << "ID Post yang dicari: ";
-                string id = bacaTeks();
-                adrParent P = findParent(L, id);
-                if (P == nullptr) {
-                    cout << "Postingan tidak ditemukan.\n";
+            case 2: {
+                cout << "\n--- Lihat Postingan ---\n";
+                cout << "1. Terlama -> Terbaru (Maju)\n";
+                cout << "2. Terbaru -> Terlama (Mundur)\n";
+                cout << "0. Kembali ke Menu Utama\n";
+                cout << "Pilih [0-2]: ";
+                int sub = bacaAngka();
+                if (sub == 0) {
+                    butuhJeda = false;
+                } else if (sub == 1) {
+                    printParent(L);
+                } else if (sub == 2) {
+                    printParentReverse(L);
                 } else {
-                    cout << "-------------------------------------------------\n";
-                    cout << "ID Post         : " << P->info.idPost << endl;
-                    cout << "Caption         : " << P->info.caption << endl;
-                    cout << "Likes           : " << P->info.likes << endl;
-                    cout << "Jumlah Komentar : " << countComments(P) << endl;
-                    cout << "-------------------------------------------------\n";
+                    cout << "Pilihan tidak valid.\n";
                 }
                 break;
             }
-            case 5: {
-                cout << "\n--- Hapus Postingan ---\n";
+            case 3: {
+                cout << "\n--- Hapus Postingan (ketik 0 untuk kembali) ---\n";
                 cout << "ID Post yang dihapus: ";
                 string id = bacaTeks();
+                if (id == "0") {
+                    butuhJeda = false;
+                    break;
+                }
                 if (deleteParent(L, id)) {
                     cout << "Postingan beserta seluruh komentarnya berhasil dihapus.\n";
                 } else {
@@ -138,10 +137,14 @@ int main() {
                 }
                 break;
             }
-            case 6: {
-                cout << "\n--- Tambah Komentar ---\n";
+            case 4: {
+                cout << "\n--- Tambah Komentar (ketik 0 untuk kembali) ---\n";
                 cout << "ID Post tujuan: ";
                 string idPost = bacaTeks();
+                if (idPost == "0") {
+                    butuhJeda = false;
+                    break;
+                }
                 adrParent P = findParent(L, idPost);
                 if (P == nullptr) {
                     cout << "Postingan tidak ditemukan.\n";
@@ -171,71 +174,108 @@ int main() {
                 cout << "Komentar berhasil ditambahkan.\n";
                 break;
             }
-            case 7: {
-                cout << "\n--- Tampilkan Komentar Postingan ---\n";
-                cout << "ID Post: ";
-                string idPost = bacaTeks();
-                adrParent P = findParent(L, idPost);
-                if (P == nullptr) {
-                    cout << "Postingan tidak ditemukan.\n";
+            case 5: {
+                cout << "\n--- Kelola Komentar ---\n";
+                cout << "1. Lihat Komentar pada Postingan\n";
+                cout << "2. Hapus Komentar dari Postingan\n";
+                cout << "0. Kembali ke Menu Utama\n";
+                cout << "Pilih [0-2]: ";
+                int sub = bacaAngka();
+                if (sub == 0) {
+                    butuhJeda = false;
+                } else if (sub == 1) {
+                    cout << "ID Post: ";
+                    adrParent P = findParent(L, bacaTeks());
+                    if (P == nullptr) {
+                        cout << "Postingan tidak ditemukan.\n";
+                    } else {
+                        cout << "Komentar pada [" << P->info.idPost << "] " << P->info.caption << ":\n";
+                        printChild(P);
+                    }
+                } else if (sub == 2) {
+                    cout << "ID Post: ";
+                    adrParent P = findParent(L, bacaTeks());
+                    if (P == nullptr) {
+                        cout << "Postingan tidak ditemukan.\n";
+                        break;
+                    }
+                    cout << "ID Komentar yang dihapus: ";
+                    string idc = bacaTeks();
+                    if (deleteChild(P, idc)) {
+                        cout << "Komentar berhasil dihapus.\n";
+                    } else {
+                        cout << "Komentar tidak ditemukan.\n";
+                    }
                 } else {
-                    cout << "Komentar pada [" << P->info.idPost << "] " << P->info.caption << ":\n";
-                    printChild(P);
+                    cout << "Pilihan tidak valid.\n";
                 }
                 break;
             }
-            case 8: {
-                cout << "\n--- Cari Komentar ---\n";
-                cout << "ID Post: ";
-                string idPost = bacaTeks();
-                adrParent P = findParent(L, idPost);
-                if (P == nullptr) {
-                    cout << "Postingan tidak ditemukan.\n";
-                    break;
-                }
-                cout << "ID Komentar yang dicari: ";
-                string idc = bacaTeks();
-                adrChild C = findChild(P, idc);
-                if (C == nullptr) {
-                    cout << "Komentar tidak ditemukan.\n";
+            case 6: {
+                cout << "\n--- Pencarian ---\n";
+                cout << "1. Cari Postingan (ID Post)\n";
+                cout << "2. Cari Komentar (ID Post & ID Komentar)\n";
+                cout << "3. Cari Komentar berdasarkan Username\n";
+                cout << "0. Kembali ke Menu Utama\n";
+                cout << "Pilih [0-3]: ";
+                int sub = bacaAngka();
+                if (sub == 0) {
+                    butuhJeda = false;
+                } else if (sub == 1) {
+                    cout << "ID Post yang dicari: ";
+                    adrParent P = findParent(L, bacaTeks());
+                    if (P == nullptr) {
+                        cout << "Postingan tidak ditemukan.\n";
+                    } else {
+                        cout << "-------------------------------------------------\n";
+                        cout << "ID Post         : " << P->info.idPost << endl;
+                        cout << "Caption         : " << P->info.caption << endl;
+                        cout << "Likes           : " << P->info.likes << endl;
+                        cout << "Jumlah Komentar : " << countComments(P) << endl;
+                        cout << "-------------------------------------------------\n";
+                    }
+                } else if (sub == 2) {
+                    cout << "ID Post: ";
+                    adrParent P = findParent(L, bacaTeks());
+                    if (P == nullptr) {
+                        cout << "Postingan tidak ditemukan.\n";
+                        break;
+                    }
+                    cout << "ID Komentar yang dicari: ";
+                    adrChild C = findChild(P, bacaTeks());
+                    if (C == nullptr) {
+                        cout << "Komentar tidak ditemukan.\n";
+                    } else {
+                        cout << "-------------------------------------------------\n";
+                        cout << "ID Komentar : " << C->info.idComment << endl;
+                        cout << "Username    : @" << C->info.username << endl;
+                        cout << "Komentar    : " << C->info.isiKomentar << endl;
+                        cout << "Likes       : " << C->info.likes << endl;
+                        cout << "-------------------------------------------------\n";
+                    }
+                } else if (sub == 3) {
+                    cout << "Username: ";
+                    string usr = bacaTeks();
+                    searchCommentsByUsername(L, usr);
                 } else {
-                    cout << "-------------------------------------------------\n";
-                    cout << "ID Komentar : " << C->info.idComment << endl;
-                    cout << "Username    : @" << C->info.username << endl;
-                    cout << "Komentar    : " << C->info.isiKomentar << endl;
-                    cout << "Likes       : " << C->info.likes << endl;
-                    cout << "-------------------------------------------------\n";
+                    cout << "Pilihan tidak valid.\n";
                 }
                 break;
             }
-            case 9: {
-                cout << "\n--- Hapus Komentar ---\n";
-                cout << "ID Post: ";
-                string idPost = bacaTeks();
-                adrParent P = findParent(L, idPost);
-                if (P == nullptr) {
-                    cout << "Postingan tidak ditemukan.\n";
-                    break;
-                }
-                cout << "ID Komentar yang dihapus: ";
-                string idc = bacaTeks();
-                if (deleteChild(P, idc)) {
-                    cout << "Komentar berhasil dihapus.\n";
-                } else {
-                    cout << "Komentar tidak ditemukan.\n";
-                }
-                break;
-            }
-            case 10:
+            case 7:
                 printAll(L);
                 break;
-            case 11: {
-                cout << "\n--- Tambah Like ---\n";
+            case 8: {
+                cout << "\n--- Like & Statistik ---\n";
                 cout << "1. Like Postingan\n";
                 cout << "2. Like Komentar\n";
-                cout << "Pilih [1-2]: ";
+                cout << "3. Statistik & Postingan Terpopuler\n";
+                cout << "0. Kembali ke Menu Utama\n";
+                cout << "Pilih [0-3]: ";
                 int sub = bacaAngka();
-                if (sub == 1) {
+                if (sub == 0) {
+                    butuhJeda = false;
+                } else if (sub == 1) {
                     cout << "ID Post: ";
                     adrParent P = findParent(L, bacaTeks());
                     if (P == nullptr) {
@@ -261,33 +301,26 @@ int main() {
                         cout << "Like ditambahkan! Total likes " << C->info.idComment
                              << ": " << C->info.likes << endl;
                     }
+                } else if (sub == 3) {
+                    showStatistics(L);
                 } else {
                     cout << "Pilihan tidak valid.\n";
                 }
                 break;
             }
-            case 12: {
-                cout << "\n--- Cari Komentar berdasarkan Username ---\n";
-                cout << "Username: ";
-                string usr = bacaTeks();
-                searchCommentsByUsername(L, usr);
-                break;
-            }
-            case 13:
-                showStatistics(L);
-                break;
-            case 14:
+            case 9:
                 muatDataContoh(L);
                 cout << "Data contoh berhasil dimuat (4 postingan, 6 komentar).\n";
                 break;
             case 0:
                 cout << "Program selesai. Terima kasih!\n";
+                butuhJeda = false;
                 break;
             default:
-                cout << "Pilihan tidak valid. Masukkan angka 0 sampai 14.\n";
+                cout << "Pilihan tidak valid. Masukkan angka 0 sampai 9.\n";
         }
 
-        if (pilih != 0) {
+        if (butuhJeda) {
             jedaLayar();
         }
     } while (pilih != 0);
