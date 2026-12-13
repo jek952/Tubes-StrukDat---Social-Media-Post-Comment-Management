@@ -10,16 +10,15 @@ void clearAll(ListParent &L) {
     while (P != nullptr) {
         adrChild Q = P->comments.first;
         while (Q != nullptr) {
-            adrChild temp = Q;
+            adrChild tempC = Q;
             Q = Q->next;
-            temp->next = nullptr; 
+            delete tempC;
         }
         P->comments.first = nullptr;
 
-        adrParent temp = P;
+        adrParent tempP = P;
         P = P->next;
-        temp->next = nullptr;    
-        temp->prev = nullptr;
+        delete tempP;
     }
     L.first = nullptr;
     L.last = nullptr;
@@ -36,7 +35,7 @@ adrParent createParent(string idPost, string caption, int likes) {
     return P;
 }
 
-void insertParent(ListParent &L, adrParent P){
+void insertParent(ListParent &L, adrParent P) {
     if (P == nullptr) {
         return;
     }
@@ -49,16 +48,62 @@ void insertParent(ListParent &L, adrParent P){
         L.last->next = P;
         L.last = P;
     }
-};
+}
 
+adrParent findParent(ListParent L, string idPost) {
+    adrParent P = L.first;
+    while (P != nullptr) {
+        if (P->info.idPost == idPost) {
+            return P;
+        }
+        P = P->next;
+    }
+    return nullptr;
+}
 
-void printParent(ListParent L){
+bool deleteParent(ListParent &L, string idPost) {
+    adrParent curr = findParent(L, idPost);
+    if (curr == nullptr) {
+        return false;
+    }
+
+    // Hapus semua komentar milik postingan ini dulu
+    adrChild Q = curr->comments.first;
+    while (Q != nullptr) {
+        adrChild tempC = Q;
+        Q = Q->next;
+        delete tempC;
+    }
+    curr->comments.first = nullptr;
+
+    // 4 kasus hapus DLL: tunggal, awal, akhir, tengah
+    if (curr == L.first && curr == L.last) {
+        L.first = nullptr;
+        L.last = nullptr;
+    } else if (curr == L.first) {
+        L.first = curr->next;
+        L.first->prev = nullptr;
+    } else if (curr == L.last) {
+        L.last = curr->prev;
+        L.last->next = nullptr;
+    } else {
+        curr->prev->next = curr->next;
+        curr->next->prev = curr->prev;
+    }
+
+    curr->next = nullptr;
+    curr->prev = nullptr;
+    delete curr;
+    return true;
+}
+
+void printParent(ListParent L) {
     if (L.first == nullptr) {
         cout << "Belum ada postingan.\n";
         return;
     }
 
-    cout << "===== DAFTAR POSTINGAN (TERLAMA -> TERBARU) =====\n";
+    cout << "\n===== DAFTAR POSTINGAN (TERLAMA -> TERBARU) =====\n";
     adrParent P = L.first;
     while (P != nullptr) {
         cout << "ID Post         : " << P->info.idPost << endl;
@@ -70,14 +115,13 @@ void printParent(ListParent L){
     }
 }
 
-
 void printParentReverse(ListParent L) {
     if (L.last == nullptr) {
         cout << "Belum ada postingan.\n";
         return;
     }
 
-    cout << "===== DAFTAR POSTINGAN (TERBARU -> TERLAMA) =====\n";
+    cout << "\n===== DAFTAR POSTINGAN (TERBARU -> TERLAMA) =====\n";
     adrParent P = L.last;
     while (P != nullptr) {
         cout << "ID Post         : " << P->info.idPost << endl;
@@ -88,4 +132,3 @@ void printParentReverse(ListParent L) {
         P = P->prev;
     }
 }
-
