@@ -1,6 +1,6 @@
 # Diajak Juan Strukdat
 
-Sistem manajemen postingan & komentar media sosial dengan Multi Linked List (List to List) — C++.
+Sistem manajemen postingan & komentar media sosial dengan Multi Linked List (List to List)
 
 **Anggota:** Juan, Dzakky, Akmal
 
